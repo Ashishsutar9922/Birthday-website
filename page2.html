@@ -16,8 +16,8 @@ body{
     background: linear-gradient(135deg, #ffe3eb, #ffd2fc);
     min-height:100vh;
     display:flex;
-    justify-content:center;
-    align-items:flex-start;
+    justify-content:center; /* horizontal center */
+    align-items:center;    /* vertical center */
     padding:10px;
     overflow-x:hidden; /* horizontal scroll off */
 }
@@ -30,6 +30,10 @@ body{
     max-width:430px;
     box-shadow:0 10px 30px rgba(0,0,0,0.18);
     animation: fadeIn 1s ease;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center; /* heading & calendar horizontally center */
 }
 
 @keyframes fadeIn {
@@ -41,7 +45,7 @@ body{
     text-align:center;
     font-size:1.2rem;
     color:#ff3da8;
-    margin-bottom:15px;
+    margin: 20px 0 15px 0; /* top 20px, bottom 15px */
     font-weight:600;
     text-shadow:1px 1px 6px rgba(255,0,140,0.2);
 }
