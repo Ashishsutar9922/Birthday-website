@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Surprise Page</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(120deg, #ff6fd8, #3813c2);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: bgAnim 10s infinite alternate ease-in-out;
+        }
+
+        @keyframes bgAnim {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        /* Central surprise card */
+        .surprise-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 40px 30px;
+            width: 90%;
+            max-width: 420px;
+            text-align: center;
+            animation: fadeIn 1.3s ease;
+            box-shadow: 0 0 25px rgba(255,255,255,0.4);
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: #fff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        p {
+            color: #fff;
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+
+        .next-btn {
+            padding: 12px 25px;
+            font-size: 1rem;
+            border: none;
+            background: #fff;
+            color: #6a00ff;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .next-btn:hover {
+            background: #6a00ff;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* Balloons animation */
+        .balloon {
+            position: absolute;
+            bottom: -120px;
+            width: 60px;
+            height: 80px;
+            background: red;
+            border-radius: 50% 50% 45% 45%;
+            animation: floatUp 6s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(15deg); opacity: 0; }
+        }
+
+        .string {
+            width: 3px;
+            height: 70px;
+            background: white;
+            position: absolute;
+            top: 80px;
+            left: 28px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="surprise-card">
+        <h1>🎁 A Special Surprise Awaits! 🎁</h1>
+        <p>You're truly special! Here's another sweet surprise just for you ❤️</p>
+        <button class="next-btn" onclick="window.location.href='page3.html'">Next Surprise ➜</button>
+    </div>
+
+    <script>
+        // balloons animation
+        const colors = ["#ff4e4e", "#ff9a00", "#ffd700", "#00e676", "#00e5ff", "#d500f9"];
+
+        function createBalloon() {
+            let balloon = document.createElement("div");
+            balloon.classList.add("balloon");
+
+            let randomColor = colors[Math.floor(Math.random()*colors.length)];
+            balloon.style.background = randomColor;
+
+            balloon.style.left = Math.random() * 100 + "vw";
+            balloon.style.animationDuration = 5 + Math.random() * 3 + "s";
+
+            let string = document.createElement("div");
+            string.classList.add("string");
+
+            balloon.appendChild(string);
+            document.body.appendChild(balloon);
+
+            setTimeout(() => balloon.remove(), 9000);
+        }
+
+        setInterval(createBalloon, 700);
+    </script>
+
+</body>
+</html>

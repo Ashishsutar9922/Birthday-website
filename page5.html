@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Some Lines</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #ff7eb3, #ffffff);
+}
+
+.container {
+    width: 100%;
+    max-width: 380px;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(15px);
+    border-radius: 25px;
+    padding: 30px 25px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 32px;
+    color: #e91e63;
+    margin-bottom: 15px;
+}
+
+.msg {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #222;
+    margin-bottom: 20px;
+}
+
+.wish {
+    font-family: 'Dancing Script', cursive;
+    font-size: 20px;
+    color: #d81b60;
+    margin-top: 15px;
+}
+
+/* 🔘 Button Style Added */
+.btn {
+    margin-top: 25px;
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    background: #e91e63;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #d81b60;
+    transform: scale(1.05);
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1 class="title">Some Lines 🎀</h1>
+
+    <p class="msg">
+        This is my little gift. You were refusing gifts, you didn't want to accept gifts from me, so I didn't know whether to give you a gift or not, so I thought I would give you a gift that you would accept. And then I prepared this little surprise. Tell me how you liked the little surprise.
+    </p>
+
+    <p class="wish">
+        And once again, I wish you a very very happy birthday dear💗🎀.
+    </p>
+
+    <!-- 🔘 Button to go to index.html -->
+    <button class="btn" onclick="window.location.href='index.html'">Go to First Page</button>
+
+</div>
+
+</body>
+</html>
