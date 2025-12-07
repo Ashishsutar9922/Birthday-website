@@ -1,157 +1,177 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>December Calendar</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>December Calendar</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Poppins", sans-serif;
+}
 
-    <style>
-        *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
-            font-family: "Poppins", sans-serif;
-        }
+body{
+    background: linear-gradient(135deg, #ffe3eb, #ffd2fc);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding:10px;
+    overflow-x:hidden; /* horizontal scroll off */
+}
 
-        body{
-            background: linear-gradient(135deg, #ffe3eb, #ffd2fc);
-            height:100vh;
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            padding:20px;
-        }
+.calendar-container{
+    background:white;
+    border-radius:22px;
+    padding:20px;
+    width:100%;
+    max-width:430px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.18);
+    animation: fadeIn 1s ease;
+}
 
-        .calendar-container{
-            background:white;
-            border-radius:22px;
-            padding:25px;
-            width:95%;
-            max-width:430px;
-            box-shadow:0 10px 30px rgba(0,0,0,0.18);
-            animation: fadeIn 1s ease;
-        }
+@keyframes fadeIn {
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
 
-        @keyframes fadeIn {
-            from{opacity:0; transform:translateY(20px);}
-            to{opacity:1; transform:translateY(0);}
-        }
+.top-heading{
+    text-align:center;
+    font-size:1.2rem;
+    color:#ff3da8;
+    margin-bottom:15px;
+    font-weight:600;
+    text-shadow:1px 1px 6px rgba(255,0,140,0.2);
+}
 
-        /* MAIN HEADING */
-        .top-heading{
-            text-align:center;
-            font-size:1.4rem;
-            color:#ff3da8;
-            margin-bottom:18px;
-            font-weight:600;
-            text-shadow:1px 1px 6px rgba(255,0,140,0.2);
-        }
+h2{
+    text-align:center;
+    margin-bottom:15px;
+    color:#c800ff;
+    font-size:1.5rem;
+}
 
-        h2{
-            text-align:center;
-            margin-bottom:20px;
-            color:#c800ff;
-            font-size:1.7rem;
-        }
+.calendar{
+    display:grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap:8px;
+    text-align:center;
+}
 
-        .calendar{
-            display:grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap:10px;
-            text-align:center;
-        }
+.day-name{
+    font-weight:bold;
+    color:#333;
+    font-size:0.8rem;
+}
 
-        .day-name{
-            font-weight:bold;
-            color:#333;
-            font-size:0.9rem;
-        }
+.date{
+    padding:10px;
+    background:#f7e3ff;
+    border-radius:10px;
+    font-size:0.9rem;
+    cursor:pointer;
+    transition:0.3s;
+    word-wrap: break-word;
+}
 
-        .date{
-            padding:12px;
-            background:#f7e3ff;
-            border-radius:10px;
-            font-size:1rem;
-            cursor:pointer;
-            transition:0.3s;
-        }
+.date:hover{
+    background:#d799ff;
+    color:white;
+    transform:scale(1.1);
+}
 
-        .date:hover{
-            background:#d799ff;
-            color:white;
-            transform:scale(1.1);
-        }
+.date.selected{
+    background:#ff4ecd;
+    color:white;
+    position: relative;
+}
 
-    </style>
+.date.selected::after {
+    content: "💖";
+    position: absolute;
+    top:-6px;
+    right:-6px;
+    font-size:0.9rem;
+    animation: heartBeat 1s infinite;
+}
+
+@keyframes heartBeat {
+    0%,100%{transform: scale(1);}
+    50%{transform: scale(1.3);}
+}
+
+@media(max-width:400px){
+    .calendar-container{
+        padding:15px;
+    }
+    .top-heading{
+        font-size:1rem;
+    }
+    h2{
+        font-size:1.3rem;
+    }
+    .date{
+        padding:8px;
+        font-size:0.8rem;
+    }
+    .day-name{
+        font-size:0.7rem;
+    }
+}
+</style>
 </head>
 <body>
+<div class="calendar-container">
+    <div class="top-heading">💖 Baby, select your birthday date 💖</div>
+    <h2>📅 December 2025</h2>
+    <div class="calendar">
+        <div class="day-name">Sun</div>
+        <div class="day-name">Mon</div>
+        <div class="day-name">Tue</div>
+        <div class="day-name">Wed</div>
+        <div class="day-name">Thu</div>
+        <div class="day-name">Fri</div>
+        <div class="day-name">Sat</div>
 
-    <div class="calendar-container">
+        <div></div> <!-- empty -->
+        <div class="date">1</div>
+        <div class="date">2</div>
+        <div class="date">3</div>
+        <div class="date">4</div>
+        <div class="date">5</div>
+        <div class="date">6</div>
 
-        <!-- NEW HEADING -->
-        <div class="top-heading">💖 Baby, select your birthday date 💖</div>
+        <div class="date">7</div>
+        <div class="date">8</div>
+        <div class="date selected" onclick="window.location.href='page30.html'">9</div>
+        <div class="date">10</div>
+        <div class="date">11</div>
+        <div class="date">12</div>
+        <div class="date">13</div>
 
-        <h2>📅 December 2025</h2>
+        <div class="date">14</div>
+        <div class="date">15</div>
+        <div class="date">16</div>
+        <div class="date">17</div>
+        <div class="date">18</div>
+        <div class="date">19</div>
+        <div class="date">20</div>
 
-        <div class="calendar">
+        <div class="date">21</div>
+        <div class="date">22</div>
+        <div class="date">23</div>
+        <div class="date">24</div>
+        <div class="date">25</div>
+        <div class="date">26</div>
+        <div class="date">27</div>
 
-            <!-- Day Names -->
-            <div class="day-name">Sun</div>
-            <div class="day-name">Mon</div>
-            <div class="day-name">Tue</div>
-            <div class="day-name">Wed</div>
-            <div class="day-name">Thu</div>
-            <div class="day-name">Fri</div>
-            <div class="day-name">Sat</div>
-
-            <!-- December 2025 starts on Monday -->
-            <div></div> <!-- Sunday empty -->
-
-            <div class="date">1</div>
-            <div class="date">2</div>
-            <div class="date">3</div>
-            <div class="date">4</div>
-            <div class="date">5</div>
-            <div class="date">6</div>
-
-            <!-- Second row -->
-            <div class="date">7</div>
-            <div class="date">8</div>
-
-            <!-- CLICKABLE DATE 9 (NO HIGHLIGHT) -->
-            <div class="date" onclick="window.location.href='page30.html'">9</div>
-
-            <div class="date">10</div>
-            <div class="date">11</div>
-            <div class="date">12</div>
-            <div class="date">13</div>
-
-            <!-- Third row -->
-            <div class="date">14</div>
-            <div class="date">15</div>
-            <div class="date">16</div>
-            <div class="date">17</div>
-            <div class="date">18</div>
-            <div class="date">19</div>
-            <div class="date">20</div>
-
-            <!-- Fourth row -->
-            <div class="date">21</div>
-            <div class="date">22</div>
-            <div class="date">23</div>
-            <div class="date">24</div>
-            <div class="date">25</div>
-            <div class="date">26</div>
-            <div class="date">27</div>
-
-            <!-- Fifth row -->
-            <div class="date">28</div>
-            <div class="date">29</div>
-            <div class="date">30</div>
-            <div class="date">31</div>
-
-        </div>
+        <div class="date">28</div>
+        <div class="date">29</div>
+        <div class="date">30</div>
+        <div class="date">31</div>
     </div>
-
+</div>
 </body>
 </html>
