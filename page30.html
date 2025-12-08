@@ -1,153 +1,207 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Birthday Surprise - Page 6</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday Sanu 🩷🎉</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body{
+      margin:0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff9ecb, #d57bff, #8e44fd);
+      background-size: 300% 300%;
+      animation: bgMove 8s infinite alternate ease-in-out;
+      color:white;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:2rem;
+    }
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    @keyframes bgMove{
+      0%{background-position:left}
+      100%{background-position:right}
+    }
 
-html, body {
-    width: 100%;
-    height: 100%;
-    overflow-x: hidden;
-    overflow-y: hidden;
-}
+    .card{
+      width:100%;
+      max-width:900px;
+      background: rgba(255,255,255,0.08);
+      border-radius:20px;
+      padding:2rem;
+      box-shadow:0 10px 25px rgba(0,0,0,0.25);
+      backdrop-filter:blur(6px);
+      position:relative;
+      z-index:2;
+    }
 
-body {
-    font-family: 'Poppins', sans-serif;
-    background: linear-gradient(135deg, #ff7eb3, #ffffff);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    padding: 20px;
-}
+    .title{
+      font-size:2.4rem;
+      font-weight:700;
+    }
+    .subtitle{
+      margin-top:6px;
+      font-size:1.1rem;
+      opacity:0.8;
+    }
+    .message{
+      margin-top:1.4rem;
+      opacity:0.9;
+      font-size:1.05rem;
+    }
 
-/* Main text + Button container */
-.main-content {
-    position: relative;
-    z-index: 10;
-    text-align: center;
-    padding: 20px;
-    width: 100%;
-}
+    .btn{
+      margin-top:1.5rem;
+      padding:0.75rem 1.3rem;
+      border-radius:12px;
+      border:none;
+      background:white;
+      color:#6a00a5;
+      font-size:1rem;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.2s;
+    }
+    .btn:hover{
+      transform:scale(1.05);
+    }
 
-h1 {
-    font-family: 'Dancing Script', cursive;
-    font-size: 45px;
-    color: #e91e63;
-    padding: 20px;
-    animation: bounce 1s ease infinite alternate;
-}
+    #secret{
+      display:none;
+      margin-top:1.3rem;
+      padding:1rem;
+      border-radius:14px;
+      background:rgba(255,255,255,0.08);
+      text-align:center;
+    }
 
-@keyframes bounce {
-    0% { transform: translateY(0); }
-    100% { transform: translateY(-15px); }
-}
+    video{
+      width:70%;
+      max-width:350px;
+      border-radius:14px;
+      display:block;
+      margin:0 auto;
+    }
 
-/* ❤️ Cute Button */
-.love-btn {
-    margin-top: 15px;
-    padding: 12px 30px;
-    font-size: 20px;
-    font-weight: 600;
-    color: white;
-    background: #e91e63;
-    border: none;
-    border-radius: 50px;
-    cursor: pointer;
-    animation: pulse 1.5s infinite ease-in-out;
-    box-shadow: 0 0 15px rgba(233, 30, 99, 0.4);
-    font-family: 'Poppins', sans-serif;
-}
+    .next-btn{
+      margin-top:2rem;
+      display:block;
+      width:100%;
+      text-align:center;
+      padding:0.9rem 0;
+      background:#fff;
+      color:#8e2de2;
+      border-radius:14px;
+      font-weight:700;
+      text-decoration:none;
+      transition:0.25s;
+    }
+    .next-btn:hover{
+      background:#f8e6ff;
+      transform:translateY(-2px);
+    }
 
-.love-btn:hover {
-    transform: scale(1.1);
-    box-shadow: 0 0 20px rgba(233, 30, 99, 0.7);
-}
-
-@keyframes pulse {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.08); }
-    100% { transform: scale(1); }
-}
-
-/* Balloons */
-.balloon {
-    position: absolute;
-    bottom: -150px;
-    width: 60px;
-    height: 80px;
-    border-radius: 45% 45% 40% 40%;
-    background-color: #ff4081;
-    animation: rise 6s linear infinite;
-}
-
-.balloon:nth-child(2) { background-color: #ff80ab; width: 50px; height: 70px; left: 10%; animation-duration: 5s; }
-.balloon:nth-child(3) { background-color: #f48fb1; width: 55px; height: 75px; left: 35%; animation-duration: 7s; }
-.balloon:nth-child(4) { background-color: #f06292; width: 65px; height: 85px; left: 60%; animation-duration: 6s; }
-.balloon:nth-child(5) { background-color: #ec407a; width: 50px; height: 70px; left: 80%; animation-duration: 5.5s; }
-
-@keyframes rise {
-    0% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(-300px) rotate(10deg); }
-    100% { transform: translateY(-650px) rotate(-10deg); }
-}
-
-/* Confetti */
-.confetti {
-    position: absolute;
-    width: 10px;
-    height: 10px;
-    opacity: 0.8;
-    border-radius: 50%;
-    top: -20px;
-    animation: fall 3s linear infinite;
-}
-
-@keyframes fall {
-    0% { transform: translateY(0) rotate(0deg); opacity:1; }
-    100% { transform: translateY(800px) rotate(360deg); opacity:0; }
-}
-</style>
+    /* Confetti Layer */
+    #confetti{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      pointer-events:none;
+      z-index:9999;
+    }
+  </style>
 </head>
+
 <body>
 
-<div class="main-content">
-    <h1>Happiest Birthday Sanu! 🎉💖</h1>
+  <!-- Confetti Canvas -->
+  <canvas id="confetti"></canvas>
 
-    <!-- ❤️ New Button -->
-            <button class="love-btn" onclick="window.location.href='page4.html'">Click Me Babyy 💗</button>
+  <div class="card">
+    <div class="title">Happy Birthday, Sanu! 🩷🎉</div>
+    <div class="subtitle">Wishing you all the love and happiness today!</div>
+    <div class="message">Today is your special day filled with joy and smiles. Tap below for your surprise!</div>
 
+    <button class="btn" id="surpriseBtn">click here baby</button>
 
-</div>
+    <div id="secret">
+      <video id="birthdayVideo" src="love.mp4" controls></video>
+    </div>
 
-<!-- Balloons -->
-<div class="balloon"></div>
-<div class="balloon"></div>
-<div class="balloon"></div>
-<div class="balloon"></div>
-<div class="balloon"></div>
+    <a href="page4.html" class="next-btn">click here baby</a>
+  </div>
 
-<script>
-// Confetti
-for (let i = 0; i < 60; i++) {
-    let piece = document.createElement('div');
-    piece.classList.add('confetti');
-    piece.style.left = Math.random() * window.innerWidth + 'px';
-    piece.style.backgroundColor = `hsl(${Math.random() * 360}, 70%, 60%)`;
-    piece.style.animationDuration = 2 + Math.random() * 3 + 's';
-    document.body.appendChild(piece);
-}
-</script>
+  <script>
+    const btn = document.getElementById("surpriseBtn");
+    const secret = document.getElementById("secret");
+    const video = document.getElementById("birthdayVideo");
+
+    // Confetti Setup
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    let particles = [];
+
+    function createParticles() {
+      particles = [];
+      for (let i = 0; i < 200; i++) {
+        particles.push({
+          x: canvas.width / 2,
+          y: canvas.height / 2,
+          size: Math.random() * 6 + 3,
+          speedX: (Math.random() - 0.5) * 7,
+          speedY: (Math.random() - 0.5) * 7,
+          color: `hsl(${Math.random() * 360}, 100%, 60%)`,
+          alpha: 1
+        });
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      particles.forEach(p => {
+        p.x += p.speedX;
+        p.y += p.speedY;
+        p.alpha -= 0.01;
+        p.size *= 0.97;
+
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+        ctx.globalAlpha = 1;
+      });
+
+      particles = particles.filter(p => p.alpha > 0 && p.size > 0.4);
+
+      if (particles.length > 0) {
+        requestAnimationFrame(animateParticles);
+      }
+    }
+
+    function startConfetti() {
+      createParticles();
+      animateParticles();
+    }
+
+    // Button Click
+    btn.addEventListener("click", () => {
+      secret.style.display = "block";
+      video.play();
+      startConfetti();
+    });
+  </script>
 
 </body>
 </html>
